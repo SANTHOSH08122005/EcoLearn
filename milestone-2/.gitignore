@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Django
+db.sqlite3
+*.log
+*.pot
+*.py[co]
+local_settings.py
+
+# Environment & Secrets
+.env
+.venv/
+venv/
+ENV/
+env/
+
+# VS Code
+.vscode/
