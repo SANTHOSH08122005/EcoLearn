@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join QuizAI - Unlock Your Potential</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#8b5cf6',
+            'primary-dark': '#7c3aed',
+            'secondary': '#a855f7',
+            'accent': '#ec4899',
+            'dark': '#1e1b4b',
+            'light': '#f8fafc',
+            'quiz-primary': '#1e40af',
+            'quiz-secondary': '#3b82f6',
+            'quiz-card': '#ffffff',
+            'quiz-border': '#e5e7eb',
+            'quiz-accent': '#2563eb',
+            'quiz-accent-hover': '#1d4ed8',
+            'quiz-text': '#1f2937',
+            'quiz-text-muted': '#6b7280',
+            'quiz-bg': '#f8fafc'
+          },
+          fontFamily: {
+            'display': ['Inter', 'system-ui', 'sans-serif'],
+            'body': ['Inter', 'system-ui', 'sans-serif'],
+            'inter': ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    
+    /* Custom form styling to override Django's default form rendering */
+    .django-form p {
+      margin-bottom: 1rem;
+    }
+    
+    .django-form label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 0.75rem;
+    }
+    
+    .django-form input[type="text"],
+    .django-form input[type="email"],
+    .django-form input[type="password"] {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      background-color: rgba(255, 255, 255, 0.95);
+      border: 2px solid #e5e7eb;
+      border-radius: 0.75rem;
+      color: #1f2937;
+      font-size: 1rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .django-form input[type="text"]:focus,
+    .django-form input[type="email"]:focus,
+    .django-form input[type="password"]:focus {
+      outline: none;
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 1);
+    }
+    
+    .django-form input::placeholder {
+      color: #9ca3af;
+    }
+    
+    /* Hide default Django help text and error messages */
+    .django-form .helptext {
+      display: none;
+    }
+    
+    .django-form .errorlist {
+      display: none;
+    }
+
+    /* Enhanced animated gradient background with purple theme */
+    .hero-gradient {
+      background: linear-gradient(-45deg, #1e1b4b, #312e81, #4c1d95, #7c3aed, #8b5cf6, #a855f7);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating elements with purple theme */
+    .floating-element {
+      position: absolute;
+      opacity: 0.1;
+      animation: float 8s ease-in-out infinite;
+      border: 2px solid #8b5cf6;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-30px) rotate(120deg); }
+      66% { transform: translateY(-15px) rotate(240deg); }
+    }
+
+    /* Enhanced glassmorphism card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Enhanced button with gradient and animations */
+    .btn-primary {
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: translateY(0);
+      box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(139, 92, 246, 0.4);
+    }
+
+    /* Enhanced animations */
+    .pulse-slow {
+      animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .slide-up {
+      animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Motivational stats styling */
+    .stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Fixed scrolling issue by removing fixed height constraints */
+    .scrollable-container {
+      min-height: 100vh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<!-- Updated body to allow proper scrolling -->
+<body class="hero-gradient scrollable-container flex items-center justify-center p-4 relative">
+  
+  <!-- Enhanced floating elements with varied shapes and delays -->
+  <div class="floating-element top-20 left-20 w-32 h-32 rounded-full" style="animation-delay: 0s;"></div>
+  <div class="floating-element top-40 right-32 w-24 h-24 rounded-lg rotate-45" style="animation-delay: 2s;"></div>
+  <div class="floating-element bottom-32 left-40 w-28 h-28 rounded-full" style="animation-delay: 4s;"></div>
+  <div class="floating-element top-60 right-60 w-20 h-20 rounded-lg" style="animation-delay: 6s;"></div>
+  <div class="floating-element bottom-20 right-20 w-16 h-16 rounded-full" style="animation-delay: 8s;"></div>
+  
+  <div class="w-full max-w-7xl mx-auto relative z-10 my-8">
+    <!-- Enhanced header with motivational messaging -->
+    <div class="text-center mb-8 slide-up">
+      <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl mb-6 pulse-slow">
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        </svg>
+      </div>
+      <h1 class="text-5xl font-black text-white mb-4 tracking-tight">
+        Unlock Your <span class="bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent">Potential</span>
+      </h1>
+      <p class="text-xl text-purple-100 max-w-2xl mx-auto leading-relaxed">
+        Join thousands of learners who are already transforming their knowledge with AI-powered quizzes
+      </p>
+    </div>
+
+    <!-- Enhanced main card with glassmorphism -->
+    <div class="glass-card rounded-3xl overflow-hidden slide-up" style="animation-delay: 0.2s;">
+      <div class="flex flex-col lg:flex-row">
+        <!-- Left Side - Registration Form -->
+        <div class="flex-1 p-8 lg:p-12">
+          <!-- Enhanced form header -->
+          <div class="mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-3">Create Your Account</h2>
+            <p class="text-gray-600 text-lg">Start your learning journey in less than 2 minutes</p>
+          </div>
+
+          <!-- Restored Django form with enhanced styling -->
+          <form method="POST" class="django-form space-y-6">
+            {% csrf_token %}
+            
+            <div class="space-y-6">
+              {{ form.as_p }}
+            </div>
+
+            <!-- Enhanced register button with Django form compatibility -->
+            <button 
+              type="submit" 
+              class="btn-primary w-full py-4 px-8 rounded-xl font-bold text-lg text-white relative overflow-hidden"
+            >
+              <span class="flex items-center justify-center">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                Start My Journey
+              </span>
+            </button>
+          </form>
+
+          <!-- Restored Django login link -->
+          <div class="text-center pt-6">
+            <p class="text-gray-600">
+              Already have an account? 
+              <a href="{% url 'login' %}" class="text-purple-600 hover:text-purple-700 font-semibold underline">Sign in here</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Enhanced right side with motivational content -->
+        <div class="flex-1 bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-800 p-8 lg:p-12 flex items-center justify-center text-white">
+          <div class="text-center max-w-md">
+            <!-- Enhanced illustration -->
+            <div class="mb-8 pulse-slow">
+              <div class="relative">
+                <div class="w-48 h-48 mx-auto bg-gradient-to-br from-pink-400 to-purple-400 rounded-full flex items-center justify-center mb-6">
+                  <svg class="w-24 h-24 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                  </svg>
+                </div>
+                <div class="absolute -top-4 -right-4 w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center">
+                  <span class="text-2xl">🚀</span>
+                </div>
+              </div>
+            </div>
+            
+            <h3 class="text-3xl font-bold mb-6">Transform Your Learning</h3>
+            <p class="text-purple-100 text-lg leading-relaxed mb-8">
+              Join over <span class="font-bold text-pink-300">50,000+</span> learners who have already improved their knowledge and skills with our AI-powered platform.
+            </p>
+            
+            <!-- Enhanced motivational stats -->
+            <div class="grid grid-cols-2 gap-4 mb-8">
+              <div class="stat-card rounded-xl p-4">
+                <div class="text-2xl font-bold text-pink-300">98%</div>
+                <div class="text-sm text-purple-200">Success Rate</div>
+              </div>
+              <div class="stat-card rounded-xl p-4">
+                <div class="text-2xl font-bold text-pink-300">24/7</div>
+                <div class="text-sm text-purple-200">AI Support</div>
+              </div>
+            </div>
+            
+            <!-- Enhanced features list -->
+            <div class="space-y-4 text-left">
+              <div class="flex items-center">
+                <div class="w-8 h-8 bg-gradient-to-br from-pink-400 to-purple-400 rounded-full flex items-center justify-center mr-4">
+                  <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </div>
+                <span class="text-purple-100 font-medium">Personalized AI-powered quizzes</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-8 h-8 bg-gradient-to-br from-pink-400 to-purple-400 rounded-full flex items-center justify-center mr-4">
+                  <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                  </svg>
+                </div>
+                <span class="text-purple-100 font-medium">Real-time progress tracking</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-8 h-8 bg-gradient-to-br from-pink-400 to-purple-400 rounded-full flex items-center justify-center mr-4">
+                  <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                  </svg>
+                </div>
+                <span class="text-purple-100 font-medium">Global leaderboards & competitions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enhanced footer -->
+    <div class="text-center mt-8 slide-up" style="animation-delay: 0.4s;">
+      <p class="text-sm text-purple-200">
+        By creating an account, you agree to our 
+        <a href="#" class="text-pink-300 hover:text-pink-200 underline font-medium">Terms of Service</a> and 
+        <a href="#" class="text-pink-300 hover:text-pink-200 underline font-medium">Privacy Policy</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Enhanced background pattern -->
+  <div class="absolute inset-0 opacity-5">
+    <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.3) 1px, transparent 0); background-size: 40px 40px;"></div>
+  </div>
+</body>
+</html>

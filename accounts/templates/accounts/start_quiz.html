@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% block content %}
+{% load widget_tweaks %}
+
+<style>
+/* Added animated gradient background and glassmorphism styling to match other pages */
+body {
+    background: linear-gradient(-45deg, #8b5cf6, #7c3aed, #a855f7, #9333ea);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating geometric elements */
+.floating-element {
+    position: absolute;
+    opacity: 0.1;
+    animation: float 20s infinite linear;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-100vh) rotate(360deg); }
+}
+
+.floating-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.floating-square {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    transform: rotate(45deg);
+}
+
+.floating-triangle {
+    width: 0;
+    height: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 52px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Glassmorphism form styling */
+.glass-form {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+}
+
+.glass-input {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    transition: all 0.3s ease;
+}
+
+.glass-input:focus {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-color: #0d9488 !important;
+    box-shadow: 0 0 20px rgba(13, 148, 136, 0.3) !important;
+    transform: translateY(-2px);
+}
+
+.glass-button {
+    background: linear-gradient(135deg, #0d9488, #14b8a6);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(13, 148, 136, 0.4);
+}
+
+.glass-button:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.glass-button:hover:before {
+    left: 100%;
+}
+
+.icon-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.field-icon {
+    width: 24px;
+    height: 24px;
+    color: #0d9488;
+    flex-shrink: 0;
+}
+
+.form-label {
+    color: #374151;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.quiz-title {
+    background: linear-gradient(135deg, #0d9488, #14b8a6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    color: #6b7280;
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    font-weight: 400;
+}
+</style>
+
+<!-- Added floating geometric elements for visual appeal -->
+<div class="floating-element floating-circle" style="left: 10%; animation-delay: 0s;"></div>
+<div class="floating-element floating-square" style="left: 20%; animation-delay: 2s;"></div>
+<div class="floating-element floating-triangle" style="left: 30%; animation-delay: 4s;"></div>
+<div class="floating-element floating-circle" style="left: 40%; animation-delay: 6s;"></div>
+<div class="floating-element floating-square" style="left: 50%; animation-delay: 8s;"></div>
+<div class="floating-element floating-triangle" style="left: 60%; animation-delay: 10s;"></div>
+<div class="floating-element floating-circle" style="left: 70%; animation-delay: 12s;"></div>
+<div class="floating-element floating-square" style="left: 80%; animation-delay: 14s;"></div>
+<div class="floating-element floating-triangle" style="left: 90%; animation-delay: 16s;"></div>
+
+<div class="flex justify-center items-center min-h-screen py-12 px-4">
+  <div class="glass-form rounded-3xl p-10 w-full max-w-2xl relative z-10">
+    <!-- Enhanced title with gradient text and subtitle -->
+    <h1 class="quiz-title">🎯 AI Quiz Generator</h1>
+    <p class="subtitle">Create personalized quizzes tailored to your learning goals</p>
+
+    <form method="post" class="space-y-8">
+      {% csrf_token %}
+
+      <!-- Added category icon and enhanced styling -->
+      <div>
+        <div class="icon-container">
+          <svg class="field-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+          </svg>
+          <label class="form-label">Category</label>
+        </div>
+        {{ form.category|add_class:"glass-input w-full py-4 px-4 rounded-xl text-gray-800 font-medium text-lg" }}
+      </div>
+
+      <!-- Added subcategory icon and enhanced styling -->
+      <div>
+        <div class="icon-container">
+          <svg class="field-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+          </svg>
+          <label class="form-label">Subcategory</label>
+        </div>
+        {{ form.subcategory|add_class:"glass-input w-full py-4 px-4 rounded-xl text-gray-800 font-medium text-lg" }}
+      </div>
+
+      <!-- Added questions icon and enhanced styling -->
+      <div>
+        <div class="icon-container">
+          <svg class="field-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <label class="form-label">Number of Questions</label>
+        </div>
+        {{ form.num_questions|add_class:"glass-input w-full py-4 px-4 rounded-xl text-gray-800 font-medium text-lg" }}
+      </div>
+
+      <!-- Added difficulty icon and enhanced styling -->
+      <div>
+        <div class="icon-container">
+          <svg class="field-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          <label class="form-label">Difficulty Level</label>
+        </div>
+        {{ form.difficulty|add_class:"glass-input w-full py-4 px-4 rounded-xl text-gray-800 font-medium text-lg" }}
+      </div>
+
+      <!-- Enhanced button with gradient and hover effects -->
+      <button type="submit" class="glass-button w-full text-white font-bold py-5 px-8 rounded-xl text-xl shadow-lg relative overflow-hidden">
+        <span class="relative z-10 flex items-center justify-center gap-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          Generate AI Quiz
+        </span>
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}
