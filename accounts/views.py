@@ -19,7 +19,6 @@ def register(request):
     return render(request, "accounts/register.html", {"form": form})
 
 
-
 def user_login(request):
     if request.method == "POST":
         form = AuthenticationForm(request, data=request.POST)
@@ -441,7 +440,7 @@ def chatbot_response(request):
             reply = "You can see the leaderboard under the 'Leaderboard' tab."
         elif matched_intent == "performance":
             if user.is_authenticated:
-                results = QuizResult.objects.filter(user=user).order_by('-date_taken')
+                results = QuizHistory.objects.filter(user=user).order_by('-date_taken')
                 if results.exists():
                     last_result = results.first()
                     reply = f"Your last quiz score was {last_result.score}/{last_result.total}."
@@ -451,7 +450,7 @@ def chatbot_response(request):
                 reply = "Please log in to see your performance."
         elif matched_intent == "quiz_count":
             if user.is_authenticated:
-                count = QuizResult.objects.filter(user=user).count()
+                count = QuizHistory.objects.filter(user=user).count()
                 reply = f"You have attempted {count} quizzes so far."
             else:
                 reply = "Please log in to check your quiz history."
