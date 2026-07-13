@@ -187,6 +187,7 @@ class UserProfile(models.Model):
     xp = models.PositiveIntegerField(default=0)
     level = models.PositiveIntegerField(default=1)
     streak_count = models.PositiveIntegerField(default=0)
+    eco_points = models.PositiveIntegerField(default=0)
     last_quiz_date = models.DateField(null=True, blank=True)
     badges = models.ManyToManyField("Badge", blank=True)
 
@@ -201,6 +202,10 @@ class UserProfile(models.Model):
     def add_xp(self, points):
         self.xp += points
         self.level = 1 + (self.xp // 100)  
+        self.save()
+
+    def add_eco_points(self, points):
+        self.eco_points += points
         self.save()
 
     

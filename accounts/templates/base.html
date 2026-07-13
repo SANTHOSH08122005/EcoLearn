@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Quiz App</title>
+  <title>EcoLearn - Sustainable Learning Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="min-h-screen relative overflow-x-hidden">
@@ -22,8 +22,8 @@
       <div class="flex justify-between h-16 items-center">
         <!-- Brand -->
         <a href="{% url 'dashboard' %}" class="text-xl font-bold tracking-wide hover:text-teal-300 transition-colors duration-300 flex items-center gap-2">
-          <span class="text-2xl">🧠</span>
-          <span class="bg-gradient-to-r from-teal-300 to-blue-300 bg-clip-text text-transparent">AI Quiz App</span>
+          <span class="text-2xl">🌱</span>
+          <span class="bg-gradient-to-r from-teal-300 to-blue-300 bg-clip-text text-transparent">EcoLearn</span>
         </a>
 
         <!-- Links -->
@@ -41,7 +41,7 @@
 
             <a href="{% url 'start_quiz' %}" 
                class="hover:text-teal-300 transition-colors duration-300 flex items-center gap-1 {% if request.resolver_match.url_name == 'start_quiz' %}text-teal-300 font-semibold{% endif %}">
-               <span class="text-lg">🚀</span> Start Quiz
+               <span class="text-lg">🌍</span> Eco Challenge
             </a>
 
             <a href="{% url 'quiz_history' %}" 
@@ -89,14 +89,14 @@
     <div class="bg-gradient-to-r from-teal-500 to-blue-500 text-white px-4 py-3 rounded-t-xl flex justify-between items-center">
       <div class="flex items-center gap-2">
         <span class="text-lg">🤖</span>
-        <span class="font-semibold">Quiz Assistant</span>
+        <span class="font-semibold">Eco Assistant</span>
       </div>
       <button onclick="toggleChatbot()" class="text-white hover:text-red-300 transition-colors text-lg">✖</button>
     </div>
     <div id="chat-messages" class="p-4 h-64 overflow-y-auto text-sm space-y-3">
       <div class="text-white/70 text-center flex items-center justify-center gap-2">
         <span class="text-lg">💬</span>
-        Ask me anything about the Quiz App!
+        Ask me anything about the EcoLearn!
       </div>
     </div>
     <div class="p-3 border-t border-white/20 flex gap-2">

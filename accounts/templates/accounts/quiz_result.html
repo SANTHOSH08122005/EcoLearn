@@ -270,6 +270,25 @@
       </svg>
       <strong>Total XP:</strong> {{ profile.xp }}
     </div>
+
+
+    <div class="stat-item">
+      <svg class="stat-icon" fill="currentColor" viewBox="0 0 20 20" style="color:#10b981;">
+        <path fill-rule="evenodd"
+          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.536-9.95a1 1 0 10-1.414-1.414L9 9.757 7.879 8.636a1 1 0 10-1.414 1.414l1.828 1.828a1 1 0 001.414 0l3.829-3.828z"
+          clip-rule="evenodd"/>
+      </svg>
+      <strong>Eco Points Earned:</strong> {{ eco_points_gained }}
+    </div>
+
+    <div class="stat-item">
+      <svg class="stat-icon" fill="currentColor" viewBox="0 0 20 20" style="color:#16a34a;">
+        <path fill-rule="evenodd"
+          d="M4 10a6 6 0 1112 0c0 5-6 8-6 8s-6-3-6-8zm6-4a1 1 0 100 2 1 1 0 000-2z"
+          clip-rule="evenodd"/>
+      </svg>
+      <strong>Total Eco Points:</strong> {{ profile.eco_points }}
+    </div>
     
     <div class="stat-item">
       <svg class="stat-icon" fill="currentColor" viewBox="0 0 20 20">
@@ -376,3 +395,4 @@
   </div>
 </div>
 {% endblock %}
+

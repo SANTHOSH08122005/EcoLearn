@@ -5,7 +5,7 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from .forms import CustomUserCreationForm  # ← MUST be CustomUserCreationForm
 from .forms import ProfileUpdateForm
 from .forms import QuizStartForm
-
+from django.http import JsonResponse
 
 
 def register(request):
@@ -58,6 +58,18 @@ def dashboard(request):
     xp_for_current = (current_level - 1) * 100
     xp_for_next = current_level * 100
     xp_progress = ((profile.xp - xp_for_current) / (xp_for_next - xp_for_current)) * 100
+    trees_saved = profile.xp // 50
+    co2_saved = round(profile.xp * 0.2, 1)
+    if profile.xp >= 1000:
+        eco_rank = "👑 Sustainability Master"
+    elif profile.xp >= 600:
+        eco_rank = "🏆 Earth Guardian"
+    elif profile.xp >= 300:
+        eco_rank = "🌳 Eco Warrior"
+    elif profile.xp >= 100:
+        eco_rank = "🌿 Green Explorer"
+    else:
+        eco_rank = "🌱 Eco Rookie"
 
     
     scores_over_time = histories.order_by("started_at").values("started_at", "score")
@@ -80,8 +92,9 @@ def dashboard(request):
         "leaderboard": leaderboard,
         "incomplete_quizzes": incomplete_quizzes,
         "histories": histories, 
-
-        
+        "trees_saved": trees_saved,
+        "co2_saved": co2_saved,
+        "eco_rank": eco_rank,
         "scores_over_time": list(scores_over_time),
         "category_scores": list(category_scores),
     }
@@ -340,21 +353,43 @@ def quiz_result(request, history_id):
 
     
     xp_gained = history.correct_answers * 10
-    profile.add_xp(xp_gained)  
+    eco_points_gained = history.correct_answers * 5
+
+    profile.add_xp(xp_gained)
+    profile.add_eco_points(eco_points_gained)
 
     
     today = timezone.now().date()
     profile.update_streak(today)  
 
-    if profile.streak_count == 5:
-        badge, _ = Badge.objects.get_or_create(name="🔥 Streak Master")
+    if profile.eco_points >= 50:
+        badge, _ = Badge.objects.get_or_create(
+            name="🌱 Green Learner",
+            description="Earned 50 Eco Points"
+        )
         profile.badges.add(badge)
 
-    if history.score >= 80:
-        badge, _ = Badge.objects.get_or_create(name="🏆 High Scorer")
+    if profile.eco_points >= 100:
+        badge, _ = Badge.objects.get_or_create(
+            name="🌿 Eco Explorer",
+            description="Earned 100 Eco Points"
+        )
         profile.badges.add(badge)
 
-    profile.save()
+    if profile.eco_points >= 200:
+        badge, _ = Badge.objects.get_or_create(
+            name="🌳 Tree Saver",
+            description="Earned 200 Eco Points"
+        )
+        profile.badges.add(badge)
+
+    if profile.eco_points >= 500:
+        badge, _ = Badge.objects.get_or_create(
+            name="🏆 Eco Champion",
+            description="Earned 500 Eco Points"
+        )
+        profile.badges.add(badge)
+        profile.save()
 
     
     answers = []
@@ -378,6 +413,7 @@ def quiz_result(request, history_id):
         "history": history,
         "answers": answers,
         "xp_gained": xp_gained,
+        "eco_points_gained": eco_points_gained,
         "profile": profile,
         "level": profile.get_level(),                 
         "xp_for_next_level": profile.get_xp_for_next_level(),  
@@ -479,3 +515,19 @@ def chatbot_response(request):
         return JsonResponse({"reply": reply})
 
     return JsonResponse({"reply": "Invalid request method."})
+
+def get_subcategories(request, category_id):
+
+    subcategories = SubCategory.objects.filter(
+        category_id=category_id
+    )
+
+    data = []
+
+    for sub in subcategories:
+        data.append({
+            "id": sub.id,
+            "name": sub.name
+        })
+
+    return JsonResponse(data, safe=False)

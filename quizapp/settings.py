@@ -15,6 +15,7 @@ ALLOWED_HOSTS = []
 
 
 INSTALLED_APPS = [
+    'jazzmin',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -23,6 +24,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'accounts',
     "widget_tweaks",
+    
 
 ]
 
@@ -88,7 +90,9 @@ USE_TZ = True
 
 
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / "static"]   # ✅ add this
+STATIC_ROOT = BASE_DIR / "staticfiles"     # for collectstatic
 
 
 
@@ -104,3 +108,39 @@ AUTHENTICATION_BACKENDS = [
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / "media"
+
+JAZZMIN_SETTINGS = {
+    "site_title": "Quiz Admin",
+    "site_header": "Admin",
+    "site_brand": "Quiz",
+    "welcome_sign": "Welcome to the Quiz Admin Panel",
+    "copyright": "infosys",
+    "search_model": ["auth.User"],
+
+    "usermenu_links": [
+        {"model": "auth.user"}
+    ],
+    "use_google_fonts_cdn": True,
+
+    "site_logo_classes": "img-circle",
+    "site_logo": "images/quiz.png",         # Logo for the site header
+    "login_logo": "images/quiz.png",        # Logo for the login page
+    "login_logo_dark": "images/quiz.png",   # Logo for the login page (dark mode)
+    "custom_css": "admin/css/custom.css",   # Optional custom CSS
+    
+    "user_avatar": "avatar_url",
+
+    "icons": {
+        "accounts.CustomUser": "fas fa-user-circle",
+        "accounts.Category": "fas fa-book",
+        "accounts.SubCategory": "fas fa-layer-group",
+        "accounts.Quiz": "fas fa-question-circle",
+        "accounts.Question": "fas fa-lightbulb",
+        "accounts.QuizHistory": "fas fa-history",
+        "accounts.UserAnswer": "fas fa-check",
+    },
+}
+
+JAZZMIN_UI_TWEAKS = {
+    "theme": "cerulean",
+}

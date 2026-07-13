@@ -16,6 +16,7 @@ urlpatterns = [
     path('profile/', views.profile_view, name='profile'),
     path('profile/update/', views.profile_update, name='profile_update'),
     path('start-quiz/', views.start_quiz, name='start_quiz'),
+    path("get-subcategories/<int:category_id>/", views.get_subcategories, name="get_subcategories"),
     path('quiz/<int:history_id>/<int:index>/', views.take_quiz, name='take_quiz'),
     path('quiz/<int:history_id>/result/', views.quiz_result, name='quiz_result'),
     path('quiz-history/', views.quiz_history, name='quiz_history'),

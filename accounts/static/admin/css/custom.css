@@ -1,0 +1,15 @@
+/* Header logo (top left corner inside admin panel) */
+.brand-link .brand-image {
+    width: 40px !important;
+    height: 40px !important;
+    object-fit: contain;
+    border-radius: 50%;   /* makes it circular, remove if not needed */
+}
+
+/* Login page logo */
+.login-logo img {
+    max-width: 150px !important;  /* shrink size */
+    height: auto !important;
+    display: inline-block !important;
+    object-fit: contain !important;
+}

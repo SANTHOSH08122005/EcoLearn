@@ -157,7 +157,7 @@ body {
 <div class="flex justify-center items-center min-h-screen py-12 px-4">
   <div class="glass-form rounded-3xl p-10 w-full max-w-2xl relative z-10">
     <!-- Enhanced title with gradient text and subtitle -->
-    <h1 class="quiz-title">🎯 AI Quiz Generator</h1>
+    <h1 class="quiz-title">🎯 EcoLearn Quiz Generator</h1>
     <p class="subtitle">Create personalized quizzes tailored to your learning goals</p>
 
     <form method="post" class="space-y-8">
@@ -182,7 +182,11 @@ body {
           </svg>
           <label class="form-label">Subcategory</label>
         </div>
-        {{ form.subcategory|add_class:"glass-input w-full py-4 px-4 rounded-xl text-gray-800 font-medium text-lg" }}
+        <select id="id_subcategory"
+                name="subcategory"
+                class="glass-input w-full py-4 px-4 rounded-xl text-gray-800 font-medium text-lg">
+            <option value="">Select Subcategory</option>
+        </select>
       </div>
 
       <!-- Added questions icon and enhanced styling -->
@@ -213,10 +217,39 @@ body {
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
           </svg>
-          Generate AI Quiz
+          Generate Quiz
         </span>
       </button>
     </form>
   </div>
 </div>
+
+<script>
+document.getElementById("id_category").addEventListener("change", function() {
+
+    let categoryId = this.value;
+
+    fetch("/get-subcategories/" + categoryId + "/")
+    .then(response => response.json())
+    .then(data => {
+
+        let subcategory = document.getElementById("id_subcategory");
+
+        subcategory.innerHTML =
+            '<option value="">Select Subcategory</option>';
+
+        data.forEach(function(item) {
+
+            let option = document.createElement("option");
+
+            option.value = item.id;
+            option.textContent = item.name;
+
+            subcategory.appendChild(option);
+        });
+
+    });
+
+});
+</script>
 {% endblock %}

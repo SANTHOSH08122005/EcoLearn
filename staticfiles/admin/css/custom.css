@@ -1,0 +1,13 @@
+/* Admin header logo */
+.brand-link .brand-image {
+    width: 40px !important;   /* adjust size */
+    height: 40px !important;  /* adjust size */
+    object-fit: contain;
+}
+
+/* Login page logo */
+.login-logo img {
+    max-width: 120px;   /* adjust size */
+    height: auto;
+}
+
